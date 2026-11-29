@@ -10,4 +10,8 @@
 .cxx
 *.jks
 *.keystore
+*.pem
+pepk.jar
+output.zip
+keystore.properties
 6.apk

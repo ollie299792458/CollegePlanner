@@ -24,19 +24,14 @@ import com.ollieapps.collegeplanner.Activities.Fragments.Home.HomeFragment;
 import com.ollieapps.collegeplanner.Activities.Fragments.Homework.HomeworkFragment;
 import com.ollieapps.collegeplanner.Activities.Fragments.NavigationDrawerFragment;
 import com.ollieapps.collegeplanner.Activities.Fragments.Timetable.TimetableTableFragment;
-import com.ollieapps.collegeplanner.Backend.HomeworkDataSource;
-import com.ollieapps.collegeplanner.Backend.HomeworkItem;
 import com.ollieapps.collegeplanner.Backend.TimetableDataSource;
 import com.ollieapps.collegeplanner.R;
-import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity implements NavigationDrawerFragment.NavigationDrawerCallbacks {
     public static final String FLAGS = "FLAGS";
     public static final String NOTFIRSTRUN = "FIRSTRUN";
     private static final String STATE_TITLE = "STATE_TITLE";
     private static final String STATE_SECTION = "STATE_SECTION";
-
-    public static ArrayList<HomeworkItem> homeworkItems = new ArrayList<>();
 
     private NavigationDrawerFragment mNavigationDrawerFragment;
     private CharSequence mTitle;
@@ -68,11 +63,6 @@ public class MainActivity extends AppCompatActivity implements NavigationDrawerF
             v.setPadding(insets.left, 0, insets.right, insets.bottom);
             return windowInsets;
         });
-
-        HomeworkDataSource hds = new HomeworkDataSource(this);
-        hds.open();
-        homeworkItems = hds.getAllHomeworkItems();
-        hds.close();
 
         SharedPreferences sp = getSharedPreferences(FLAGS, MODE_PRIVATE);
         if (!sp.getBoolean(NOTFIRSTRUN, false)) {
