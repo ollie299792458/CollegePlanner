@@ -15,10 +15,15 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/color_primary"
+            android:background="@color/toolbar_background"
             android:minHeight="?attr/actionBarSize"
-            app:navigationIconTint="@color/white"
-            app:titleTextColor="@color/white" />
+            app:navigationIconTint="@color/black"
+            app:titleTextColor="@color/black" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/toolbar_divider" />
 
         <FrameLayout
             android:id="@+id/container"

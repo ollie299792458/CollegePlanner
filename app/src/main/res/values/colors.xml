@@ -4,6 +4,9 @@
     <color name="color_primary">#0099CC</color>
     <color name="color_primary_dark">#0077A3</color>
     <color name="color_accent">#FFBB33</color>
+    <color name="toolbar_background">#F3F3F3</color>
+    <color name="toolbar_divider">#CCCCCC</color>
+    <color name="button_background">#E0E0E0</color>
     <color name="timetable_header">#33B5E5</color>
     <color name="homework_header">#FFBB33</color>
     <color name="grid_header_bg">#D3D3D3</color>

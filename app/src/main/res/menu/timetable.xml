@@ -2,8 +2,13 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
+        android:id="@+id/action_homework_add"
+        android:icon="@drawable/ic_action_new_label"
+        android:title="@string/action_homework_add"
+        app:showAsAction="ifRoom" />
+    <item
         android:id="@+id/action_lesson_add"
         android:icon="@drawable/ic_action_event"
         android:title="@string/action_lesson_add"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="never" />
 </menu>

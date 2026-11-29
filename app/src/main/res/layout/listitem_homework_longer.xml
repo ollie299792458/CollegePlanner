@@ -38,7 +38,7 @@
         android:layout_below="@+id/listitem_homework_list_longer_text"
         android:layout_alignParentStart="true"
         android:layout_toStartOf="@+id/listitem_homework_list_longer_delete"
-        android:gravity="center_vertical"
+        android:gravity="center"
         android:textAppearance="?android:attr/textAppearanceSmall" />
 
     <LinearLayout
