@@ -29,5 +29,5 @@
 ```
 
 ## Privacy Policy
-See [PRIVACY_POLICY.md](PRIVACY_POLICY.md) or [docs/privacy-policy.html](docs/privacy-policy.html).
+See [PRIVACY_POLICY.md](PRIVACY_POLICY.md).
 
