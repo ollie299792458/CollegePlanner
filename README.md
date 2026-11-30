@@ -1,7 +1,7 @@
 # College Planner
 
-> **Status: Unpublished**  
-> College Planner was originally created in 2014 as an A-Level Extended Project and previously published on Google Play as `com.ollieapps.collegeplanner` (versionCode `6`, `targetSdk 19`). This repository contains the source code reconstructed from the original APK and modernized for **Android 16 (API 36)**. It is **unpublished** because the original 2014 signing keystore is no longer available and the legacy Play Store listing was not enrolled in Play App Signing.
+> **About This Release**  
+> **College Planner** (`com.ollieapps.collegeplanner2`, `versionCode 1`, `versionName 2.0.0`) succeeds the original 2014 release (`com.ollieapps.collegeplanner`, originally created as an A-Level Extended Project). Because the original 2014 signing keystore is no longer available and the legacy Play Store listing was not enrolled in Play App Signing, this repository was reconstructed from the original APK, modernized for **Android 16 (API 36)**, and prepared as a fresh Google Play listing under the updated package ID.
 
 ## Features
 - **Home Dashboard**: Displays today's lessons alongside upcoming homework items.
@@ -27,3 +27,7 @@
 # Build release AAB (unsigned)
 ./gradlew bundleRelease
 ```
+
+## Privacy Policy
+See [PRIVACY_POLICY.md](PRIVACY_POLICY.md) or [docs/privacy-policy.html](docs/privacy-policy.html).
+

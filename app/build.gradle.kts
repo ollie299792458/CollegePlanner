@@ -7,11 +7,11 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.ollieapps.collegeplanner"
+        applicationId = "com.ollieapps.collegeplanner2"
         minSdk = 23
         targetSdk = 36
-        versionCode = 7
-        versionName = "1.1.0"
+        versionCode = 1
+        versionName = "2.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
