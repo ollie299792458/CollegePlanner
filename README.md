@@ -1,7 +1,7 @@
 # College Planner
 
 > **About This Release**  
-> **College Planner** (`com.ollieapps.collegeplanner2`, `versionCode 1`, `versionName 2.0.0`) succeeds the original 2014 release (`com.ollieapps.collegeplanner`, originally created as an A-Level Extended Project). Because the original 2014 signing keystore is no longer available and the legacy Play Store listing was not enrolled in Play App Signing, this repository was reconstructed from the original APK, modernized for **Android 16 (API 36)**, and prepared as a fresh Google Play listing under the updated package ID.
+> **College Planner** (`com.ollieapps.collegeplanner2`, `versionCode 2`, `versionName 2.0.0`) succeeds the original 2014 release (`com.ollieapps.collegeplanner`, originally created as an A-Level Extended Project). Because the original 2014 signing keystore is no longer available and the legacy Play Store listing was not enrolled in Play App Signing, this repository was reconstructed from the original APK, modernized for **Android 16 (API 36)**, and prepared as a fresh Google Play listing under the updated package ID.
 
 ## Features
 - **Home Dashboard**: Displays today's lessons alongside upcoming homework items.
