@@ -15,7 +15,7 @@ import com.ollieapps.collegeplanner.Backend.Date;
 
 public class TimetableAppWidgetProvider extends AppWidgetProvider {
 
-    // RemoteViews.setRemoteAdapter(int, Intent) and notifyAppWidgetViewDataChanged remain required for minSdk 23 compatibility.
+    // RemoteViews.setRemoteAdapter(int, Intent) and notifyAppWidgetViewDataChanged remain required for minSdk 24 compatibility.
     @SuppressWarnings("deprecation")
     @Override
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {

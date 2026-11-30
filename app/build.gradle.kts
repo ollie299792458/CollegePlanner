@@ -8,7 +8,7 @@ android {
 
     defaultConfig {
         applicationId = "com.ollieapps.collegeplanner2"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 36
         versionCode = 1
         versionName = "2.0.0"

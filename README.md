@@ -10,7 +10,7 @@
 - **Home Screen Widget**: Shows today's timetable with tap-to-refresh and tap-to-edit lesson support.
 
 ## Modernization Highlights (Android 16 / API 36)
-- Rebuilt with Gradle `8.11.1`, Android Gradle Plugin `8.9.1`, Java 17, `compileSdk 36`, `targetSdk 36`, and `minSdk 23`.
+- Rebuilt with Gradle `8.11.1`, Android Gradle Plugin `8.9.1`, Java 17, `compileSdk 36`, `targetSdk 36`, and `minSdk 24`.
 - Migrated legacy `android.support.v4` / `v7` components to AndroidX (`AppCompatActivity`, `MaterialToolbar`, `DrawerLayout`, `FragmentContainerView`) and Material 3 while preserving the original light Holo-style UI (`#F3F3F3` toolbar, `#33B5E5` timetable headers, `#FFBB33` homework headers).
 - Implemented mandatory Android 16 behaviors: light edge-to-edge system bars with `WindowInsetsCompat` padding and predictive back navigation (`OnBackPressedCallback` + `android:enableOnBackInvokedCallback="true"`).
 - Updated manifest `android:exported` flags, backup/data extraction rules, `PendingIntent` mutability flags, adaptive launcher icon, and parameterized SQLite queries while preserving existing `homework.db` and `timetable.db` schemas.
