@@ -6,6 +6,7 @@ import android.database.Cursor;
 import android.database.SQLException;
 import android.database.sqlite.SQLiteDatabase;
 import java.util.ArrayList;
+import java.util.List;
 
 public class HomeworkDataSource {
     private final String[] allColumns = {
@@ -83,6 +84,28 @@ public class HomeworkDataSource {
                 HomeworkSQLiteHelper.TABLE_HOMEWORK,
                 HomeworkSQLiteHelper.COLUMN_ID + " = ?",
                 new String[]{String.valueOf(id)});
+    }
+
+    /**
+     * Replaces all homework items atomically inside a database transaction.
+     */
+    public void replaceAllHomeworkItems(List<HomeworkItem> items) {
+        this.database.beginTransaction();
+        try {
+            this.database.delete(HomeworkSQLiteHelper.TABLE_HOMEWORK, null, null);
+            for (HomeworkItem item : items) {
+                ContentValues values = new ContentValues();
+                values.put(HomeworkSQLiteHelper.COLUMN_DATA, item.getData());
+                values.put(HomeworkSQLiteHelper.COLUMN_DUEDATE, item.getDueDate());
+                values.put(HomeworkSQLiteHelper.COLUMN_TEACHER, item.getTeacher());
+                values.put(HomeworkSQLiteHelper.COLUMN_SUBJECT, item.getSubject());
+                values.put(HomeworkSQLiteHelper.COLUMN_PRIORITY, item.getPriority());
+                this.database.insert(HomeworkSQLiteHelper.TABLE_HOMEWORK, null, values);
+            }
+            this.database.setTransactionSuccessful();
+        } finally {
+            this.database.endTransaction();
+        }
     }
 
     public ArrayList<HomeworkItem> getAllHomeworkItems() {

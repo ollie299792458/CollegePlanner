@@ -34,7 +34,7 @@ This file captures key architectural conventions, Google Play / Android 16 requi
 
 ## Signing, Git & Build Environment Learnings
 - **Never commit binaries or secrets**: `.gitignore` excludes `*.apk`, `*.jks`, `*.keystore`, `*.pem`, `pepk.jar`, `output.zip`, and `keystore.properties`. Keep keystores and release `.aab` artifacts outside the repo (e.g. `Downloads/`).
-- **Play App Signing**: Always enroll new apps in Play App Signing from initial release so a lost upload key can be reset without losing the package ID. Increment `versionCode` for every Play Console upload (`versionCode = 2` is the current bundle).
+- **Play App Signing**: Always enroll new apps in Play App Signing from initial release so a lost upload key can be reset without losing the package ID. Increment `versionCode` for every Play Console upload (`versionCode = 3` is the current bundle).
 - **WSL2 / Sandboxed Environment Notes**:
   - Do not commit `gradle` / `android` caches into the repo; point `ANDROID_HOME`, `ANDROID_USER_HOME`, `GRADLE_USER_HOME`, and `JAVA_HOME` (JDK 21 with `javac`) to writable directories (e.g. `/tmp/...`) when running `./gradlew`.
   - Use `--no-daemon` for reliable single-shot Gradle runs (`./gradlew testDebugUnitTest assembleDebug bundleRelease lint --no-daemon`).

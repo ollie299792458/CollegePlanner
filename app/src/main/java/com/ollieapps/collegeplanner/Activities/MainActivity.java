@@ -3,15 +3,20 @@ package com.ollieapps.collegeplanner.Activities;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.SystemBarStyle;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -24,8 +29,16 @@ import com.ollieapps.collegeplanner.Activities.Fragments.Home.HomeFragment;
 import com.ollieapps.collegeplanner.Activities.Fragments.Homework.HomeworkFragment;
 import com.ollieapps.collegeplanner.Activities.Fragments.NavigationDrawerFragment;
 import com.ollieapps.collegeplanner.Activities.Fragments.Timetable.TimetableTableFragment;
+import com.ollieapps.collegeplanner.Backend.BackupManager;
 import com.ollieapps.collegeplanner.Backend.TimetableDataSource;
 import com.ollieapps.collegeplanner.R;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import org.json.JSONException;
 
 public class MainActivity extends AppCompatActivity implements NavigationDrawerFragment.NavigationDrawerCallbacks {
     public static final String FLAGS = "FLAGS";
@@ -37,6 +50,20 @@ public class MainActivity extends AppCompatActivity implements NavigationDrawerF
     private CharSequence mTitle;
     private int currentSection = 1;
     private OnBackPressedCallback drawerBackCallback;
+
+    private final ActivityResultLauncher<String> exportBackupLauncher =
+            registerForActivityResult(new ActivityResultContracts.CreateDocument("application/json"), uri -> {
+                if (uri != null) {
+                    writeBackupToUri(uri);
+                }
+            });
+
+    private final ActivityResultLauncher<String[]> importBackupLauncher =
+            registerForActivityResult(new ActivityResultContracts.OpenDocument(), uri -> {
+                if (uri != null) {
+                    confirmAndRestoreBackup(uri);
+                }
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -195,6 +222,7 @@ public class MainActivity extends AppCompatActivity implements NavigationDrawerF
         } else {
             getMenuInflater().inflate(R.menu.global, menu);
         }
+        getMenuInflater().inflate(R.menu.backup, menu);
         restoreActionBar();
         return true;
     }
@@ -210,7 +238,59 @@ public class MainActivity extends AppCompatActivity implements NavigationDrawerF
             startActivity(new Intent(this, LessonAddActivity.class));
             return true;
         }
+        if (id == R.id.action_backup_export) {
+            this.exportBackupLauncher.launch("college-planner-backup.json");
+            return true;
+        }
+        if (id == R.id.action_backup_import) {
+            this.importBackupLauncher.launch(new String[]{"application/json", "text/plain", "*/*"});
+            return true;
+        }
         return super.onOptionsItemSelected(item);
+    }
+
+    private void writeBackupToUri(Uri uri) {
+        try {
+            String json = BackupManager.exportToJson(this);
+            try (OutputStream out = getContentResolver().openOutputStream(uri)) {
+                if (out == null) {
+                    throw new IOException("Could not open output stream");
+                }
+                out.write(json.getBytes(StandardCharsets.UTF_8));
+            }
+            Toast.makeText(this, R.string.backup_export_success, Toast.LENGTH_SHORT).show();
+        } catch (IOException | JSONException e) {
+            Toast.makeText(this, R.string.backup_export_failed, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void confirmAndRestoreBackup(Uri uri) {
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.backup_import_confirm_title)
+                .setMessage(R.string.backup_import_confirm_message)
+                .setPositiveButton(R.string.ok, (dialog, which) -> restoreBackupFromUri(uri))
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    private void restoreBackupFromUri(Uri uri) {
+        try (InputStream in = getContentResolver().openInputStream(uri)) {
+            if (in == null) {
+                throw new IOException("Could not open input stream");
+            }
+            StringBuilder sb = new StringBuilder();
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    sb.append(line).append('\n');
+                }
+            }
+            BackupManager.importFromJson(this, sb.toString());
+            onNavigationDrawerItemSelected(this.currentSection - 1);
+            Toast.makeText(this, R.string.backup_import_success, Toast.LENGTH_SHORT).show();
+        } catch (IOException | JSONException e) {
+            Toast.makeText(this, R.string.backup_import_failed, Toast.LENGTH_SHORT).show();
+        }
     }
 
     public void onClickHomeHomeworkTitle(View v) {

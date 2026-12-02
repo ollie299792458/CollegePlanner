@@ -6,6 +6,7 @@ import android.database.Cursor;
 import android.database.SQLException;
 import android.database.sqlite.SQLiteDatabase;
 import java.util.ArrayList;
+import java.util.List;
 
 public class TimetableDataSource {
     private static final int TIMETABLE_SLOT_COUNT = 26;
@@ -96,5 +97,31 @@ public class TimetableDataSource {
         values.put(TimetableSQLiteHelper.COLUMN_ROOM, " ");
         values.put(TimetableSQLiteHelper.COLUMN_COLOUR, " ");
         this.database.insert(TimetableSQLiteHelper.TABLE_TIMETABLE, null, values);
+    }
+
+    /**
+     * Replaces timetable slots atomically inside a database transaction.
+     */
+    public void replaceAllTimetableItems(List<TimetableItem> items) {
+        this.database.beginTransaction();
+        try {
+            ensureInitialized();
+            for (int i = 0; i < TIMETABLE_SLOT_COUNT; i++) {
+                TimetableItem source = i < items.size() ? items.get(i) : null;
+                ContentValues values = new ContentValues();
+                values.put(TimetableSQLiteHelper.COLUMN_SUBJECT, source != null ? source.getSubject() : " ");
+                values.put(TimetableSQLiteHelper.COLUMN_TEACHER, source != null ? source.getTeacher() : " ");
+                values.put(TimetableSQLiteHelper.COLUMN_ROOM, source != null ? source.getRoom() : " ");
+                values.put(TimetableSQLiteHelper.COLUMN_COLOUR, source != null ? source.getColour() : " ");
+                this.database.update(
+                        TimetableSQLiteHelper.TABLE_TIMETABLE,
+                        values,
+                        TimetableSQLiteHelper.COLUMN_ID + " = ?",
+                        new String[]{String.valueOf(i + 1)});
+            }
+            this.database.setTransactionSuccessful();
+        } finally {
+            this.database.endTransaction();
+        }
     }
 }
